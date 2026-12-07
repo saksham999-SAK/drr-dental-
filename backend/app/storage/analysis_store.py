@@ -67,4 +67,52 @@ class AnalysisStore:
             return None
         return file_path
 
+    def save_json_artifact(self, analysis_id: str, filename: str, payload: dict) -> Path:
+        """Persist an auxiliary JSON artifact inside an analysis directory."""
+        safe_filename = Path(filename).name
+        analysis_dir = self.get_analysis_dir(analysis_id)
+        analysis_dir.mkdir(parents=True, exist_ok=True)
+        target = (analysis_dir / safe_filename).resolve()
+        if not str(target).startswith(str(analysis_dir.resolve())):
+            raise ValueError(f"Illegal artifact path '{filename}'")
+        with open(target, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, ensure_ascii=False)
+        return target
+
+    def load_json_artifact(self, analysis_id: str, filename: str) -> Optional[dict]:
+        """Load an auxiliary JSON artifact if present."""
+        path = self.get_file_path(analysis_id, filename)
+        if not path:
+            return None
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception as e:
+            logger.warning(f"Failed loading artifact {filename} for {analysis_id}: {e}")
+            return None
+
+    def list_analysis_ids(self) -> List[str]:
+        """Return IDs of all stored analyses (directories holding an analysis.json)."""
+        if not self.base_dir.exists():
+            return []
+        return sorted(
+            entry.name
+            for entry in self.base_dir.iterdir()
+            if entry.is_dir() and (entry / "analysis.json").exists()
+        )
+
+    def list_json_artifacts(self, analysis_id: str, prefix: str) -> List[dict]:
+        """Load every JSON artifact in an analysis directory whose filename starts with prefix."""
+        analysis_dir = self.get_analysis_dir(analysis_id)
+        if not analysis_dir.exists():
+            return []
+        artifacts: List[dict] = []
+        for path in sorted(analysis_dir.glob(f"{Path(prefix).name}*.json")):
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    artifacts.append(json.load(f))
+            except Exception as e:
+                logger.warning(f"Failed loading artifact {path.name} for {analysis_id}: {e}")
+        return artifacts
+
 analysis_store = AnalysisStore()

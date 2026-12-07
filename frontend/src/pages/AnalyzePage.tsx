@@ -39,7 +39,7 @@ const LOADING_STEPS = [
   'Running disease classification model…',
   'Classifying caries & periapical lesions…',
   'Associating pathologies to tooth positions…',
-  'Generating restoration planning guidance…',
+  'Computing urgency from clinical rules…',
   'Compiling clinical PDF report…',
   'Finalising analysis results…',
 ];
@@ -142,8 +142,8 @@ const WhatYoullGet: React.FC = () => (
   <div className="grid grid-cols-3 gap-3">
     {[
       { icon: Layers,   label: 'FDI Tooth Map',          sub: '32-class enumeration' },
-      { icon: Search,   label: 'Pathology Localisation',  sub: 'Confidence scores' },
-      { icon: FileText, label: 'Clinical PDF Report',     sub: 'Instant download' },
+      { icon: Search,   label: 'Urgency Triage',          sub: 'Urgent · Prompt · Routine' },
+      { icon: FileText, label: 'Dentist Referral',        sub: 'SBAR note + PDF' },
     ].map((item) => (
       <div key={item.label} className="bg-white rounded-xl border border-slate-100 p-3.5 text-center shadow-sm hover:shadow-md transition-shadow">
         <div className="w-9 h-9 rounded-lg bg-teal-50 border border-teal-100 flex items-center justify-center mx-auto mb-2">
@@ -257,7 +257,7 @@ export const AnalyzePage: React.FC = () => {
           </div>
           <p className="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
             <Cpu className="w-3.5 h-3.5" />
-            Dual YOLO11m inference engines · 100% local processing
+            Dual YOLO11m models · then the screening copilot explains the result
           </p>
         </div>
       </div>
@@ -299,11 +299,11 @@ export const AnalyzePage: React.FC = () => {
               YOLO11m Dual-Model Inference Engine
             </div>
             <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-              Analyze Dental Radiograph
+              Screen a Dental X-ray
             </h1>
             <p className="text-slate-500 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-              Upload an OPG panoramic or bitewing X-ray for AI tooth enumeration,
-              pathology detection, and restoration planning in seconds.
+              Upload a panoramic (OPG) X-ray. In seconds you get an urgency verdict,
+              plain-language findings and, if needed, a referral note for the dentist.
             </p>
 
             {/* Stepper */}
@@ -469,7 +469,7 @@ export const AnalyzePage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={!canSubmit}
-                      aria-label="Run AI Dental Diagnosis and Restoration Planning"
+                      aria-label="Run AI Screening and Triage"
                       className={`
                         w-full py-4 px-6 rounded-xl font-extrabold text-sm
                         flex items-center justify-center gap-2.5
@@ -480,7 +480,7 @@ export const AnalyzePage: React.FC = () => {
                       `}
                     >
                       <Activity className={`w-4.5 h-4.5 ${canSubmit ? 'text-teal-100' : 'text-slate-300'}`} />
-                      Run AI Dental Diagnosis & Restoration Planning
+                      Run AI Screening & Triage
                     </button>
 
                     {/* Tooltip for disabled state */}
@@ -503,7 +503,7 @@ export const AnalyzePage: React.FC = () => {
 
                   {/* Security badges */}
                   <div className="flex flex-wrap gap-2 pt-1">
-                    {['100% Local Processing', 'FDI Standard', 'YOLO11m'].map((b) => (
+                    {['X-ray never sent to the LLM', 'FDI Standard', 'YOLO11m'].map((b) => (
                       <span key={b} className="text-[10px] font-semibold text-slate-500 bg-slate-50 border border-slate-200 px-2 py-1 rounded-full">
                         {b}
                       </span>

@@ -1,4 +1,5 @@
 import logging
+import threading
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from starlette.types import ASGIApp, Receive, Scope, Send
@@ -73,8 +74,14 @@ class ReflectCORSMiddleware:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Initializing DentalAI Backend Services...")
-    # Initialize PyTorch / YOLO models once on startup
-    model_service.initialize_models()
+    # Load YOLO in a background thread so the process binds $PORT immediately.
+    # Blocking here until both checkpoints load is a common Railway 502
+    # ("Application failed to respond") because healthchecks cannot connect.
+    threading.Thread(
+        target=model_service.initialize_models,
+        name="model-loader",
+        daemon=True,
+    ).start()
     yield
     logger.info("Shutting down DentalAI Backend Services...")
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
+import { GlobalAssistant } from '../common/GlobalAssistant';
 
 export const AppLayout: React.FC = () => {
   return (
@@ -11,6 +12,7 @@ export const AppLayout: React.FC = () => {
         <Outlet />
       </main>
       <Footer />
+      <GlobalAssistant />
     </div>
   );
 };

@@ -48,8 +48,9 @@ RUN mkdir -p /app/backend/data/analyses
 # Set PYTHONPATH so "from backend.app..." imports resolve correctly
 ENV PYTHONPATH=/app
 
-# Expose the port Railway will use
+# Railway injects PORT. Default 8000 for local docker runs.
+ENV PORT=8000
 EXPOSE 8000
 
-# Start the FastAPI server
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Shell form so $PORT is expanded at runtime (hardcoding 8000 makes Railway 502)
+CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

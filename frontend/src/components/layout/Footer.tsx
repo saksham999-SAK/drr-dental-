@@ -19,8 +19,8 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-sm text-slate-600 max-w-md leading-relaxed">
-              Smart Dental Diagnosis and Restoration Planning Using Tooth Alignment Analysis.
-              A local-first medical AI decision support prototype developed for clinical hackathon demonstration.
+              An AI dental X-ray screening copilot that helps frontline health workers triage patients
+              and refer urgent cases to a dentist. Hackathon prototype (Track C1: The $15-an-hour expert).
             </p>
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 pt-1">
               <span className="flex items-center space-x-1">
@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
               <span>•</span>
               <span>FDI Standard Notation</span>
               <span>•</span>
-              <span>100% Local Processing</span>
+              <span>X-ray never sent to the LLM</span>
             </div>
           </div>
 
@@ -81,7 +81,7 @@ export const Footer: React.FC = () => {
             </p>
           </div>
           <div className="mt-4 text-center text-xs text-slate-400">
-            © {new Date().getFullYear()} Doctor Dental Research Team. Built for local-first healthcare innovation.
+            © {new Date().getFullYear()} Doctor Dental Research Team. Built for frontline healthcare.
           </div>
         </div>
       </div>

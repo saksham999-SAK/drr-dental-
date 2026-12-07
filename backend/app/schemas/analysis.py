@@ -1,4 +1,4 @@
-from typing import List, Optional, Dict, Any
+from typing import List, Optional, Dict, Any, Literal
 from pydantic import BaseModel, Field
 
 # Helper: FDI Tooth dictionary with standard clinical anatomy
@@ -203,3 +203,182 @@ class AnalysisResponse(BaseModel):
         "DentalAI is a computer-assisted decision support prototype for research and educational purposes. "
         "Predictions are probabilistic and not clinical diagnoses. All findings require comprehensive evaluation by a licensed dental professional."
     )
+
+
+# ---------------------------------------------------------------------------
+# C1 Health Worker Copilot & Triage Schemas ("$15-an-hour expert" workflow)
+# ---------------------------------------------------------------------------
+class ChecklistItem(BaseModel):
+    """Actionable chairside question/check for a non-specialist health worker."""
+    id: str
+    question: str
+    why_it_matters: str
+    red_flag_answer: str
+
+
+class AffectedToothPlain(BaseModel):
+    """Plain-language summary of an affected tooth for workers & patients."""
+    tooth_number: str
+    plain_location: str
+    condition_plain: str
+    urgency: Literal["routine", "prompt", "urgent"]
+    confidence: float
+
+
+class WorkerTriageSummary(BaseModel):
+    """Structured triage briefing enabling a non-specialist worker to screen & escalate."""
+    analysis_id: str
+    language: str = "English"
+    urgency_level: Literal["routine", "prompt", "urgent"]
+    urgency_label: str
+    headline: str
+    plain_language_summary: str
+    patient_explanation: str
+    worker_checklist: List[ChecklistItem] = Field(default_factory=list)
+    escalation_criteria: List[str] = Field(default_factory=list)
+    affected_teeth_plain: List[AffectedToothPlain] = Field(default_factory=list)
+    # Home-care & prevention tips for the patient (no medicine names or doses)
+    prevention_advice: List[str] = Field(default_factory=list)
+    generation_mode: str
+
+
+class CopilotChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class CopilotRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=2000)
+    language: str = "English"
+    audience: Literal["health_worker", "patient"] = "health_worker"
+    checked_items: List[str] = Field(default_factory=list)
+    patient_notes: Optional[str] = None
+    history: List[CopilotChatMessage] = Field(default_factory=list)
+
+
+class CopilotResponse(BaseModel):
+    reply: str
+    recommended_urgency: Literal["routine", "prompt", "urgent"]
+    should_escalate: bool
+    escalation_reason: Optional[str] = None
+    suggested_follow_ups: List[str] = Field(default_factory=list)
+    provider: str
+
+
+class EscalationHandoffRequest(BaseModel):
+    worker_name: str = "Community Health Worker"
+    clinic_location: str = "Primary Screening Desk"
+    patient_symptoms: str = ""
+    checked_red_flags: List[str] = Field(default_factory=list)
+    language: str = "English"
+    # Optional link to the dentist review page, supplied by the frontend
+    review_url: Optional[str] = Field(default=None, max_length=500)
+
+
+class EscalationHandoffResponse(BaseModel):
+    handoff_id: str
+    analysis_id: str
+    created_at: str
+    urgency_level: Literal["routine", "prompt", "urgent"]
+    urgency_label: str
+    sbar_summary: str
+    handoff_note_text: str
+    report_pdf_url: str
+    provider: str
+    worker_name: Optional[str] = None
+    clinic_location: Optional[str] = None
+
+
+class LLMStatusResponse(BaseModel):
+    active: bool
+    provider: str
+    model: Optional[str] = None
+    supported_providers: List[str] = Field(default_factory=lambda: ["gemini", "openai", "groq", "anthropic"])
+
+
+class AssistantRequest(BaseModel):
+    """Global AI Assistant chat request, optionally grounded to an open scan."""
+    message: str = Field(..., min_length=1, max_length=2000)
+    language: str = Field(default="English", max_length=40)
+    current_path: Optional[str] = Field(default=None, max_length=200)
+    analysis_id: Optional[str] = Field(default=None, max_length=120)
+    history: List[CopilotChatMessage] = Field(default_factory=list)
+
+
+class AssistantResponse(BaseModel):
+    """Global AI Assistant response with optional scan-linked triage signals."""
+    reply: str
+    suggested_follow_ups: List[str] = Field(default_factory=list)
+    provider: str
+    has_scan_context: bool = False
+    analysis_id: Optional[str] = None
+    recommended_urgency: Optional[Literal["routine", "prompt", "urgent"]] = None
+    should_escalate: bool = False
+    escalation_reason: Optional[str] = None
+
+
+# ---------------------------------------------------------------------------
+# Dentist review (confirm / correct the AI) and clinic patient queue
+# ---------------------------------------------------------------------------
+UrgencyLiteral = Literal["routine", "prompt", "urgent"]
+
+
+class FindingReview(BaseModel):
+    """A dentist's verdict on one AI disease detection."""
+    finding_id: str = Field(..., max_length=120)
+    verdict: Literal["confirmed", "rejected", "unsure"]
+    note: str = Field(default="", max_length=500)
+
+
+class DentistReviewRequest(BaseModel):
+    reviewer_name: str = Field(default="Reviewing Dentist", max_length=120)
+    finding_reviews: List[FindingReview] = Field(default_factory=list)
+    agreed_urgency: UrgencyLiteral
+    missed_findings: str = Field(default="", max_length=2000)
+    notes: str = Field(default="", max_length=2000)
+
+
+class DentistReviewResponse(DentistReviewRequest):
+    analysis_id: str
+    reviewed_at: str
+    ai_urgency: UrgencyLiteral
+    urgency_agreed: bool
+    confirmed_count: int
+    rejected_count: int
+    unsure_count: int
+
+
+class QueueItem(BaseModel):
+    analysis_id: str
+    created_at: str
+    urgency_level: UrgencyLiteral
+    urgency_label: str
+    scan_urgency: UrgencyLiteral
+    escalated_by_symptoms: bool = False
+    top_finding: Optional[str] = None
+    flagged_teeth_count: int = 0
+    lesion_count: int = 0
+    teeth_detected: int = 0
+    handoff_created: bool = False
+    clinic_location: Optional[str] = None
+    review_status: Literal["pending", "reviewed"] = "pending"
+    review_urgency: Optional[UrgencyLiteral] = None
+    reviewer_name: Optional[str] = None
+
+
+class ReviewStats(BaseModel):
+    """Agreement between dentists and the AI across all stored reviews."""
+    reviewed_scans: int = 0
+    findings_reviewed: int = 0
+    findings_confirmed: int = 0
+    findings_rejected: int = 0
+    findings_unsure: int = 0
+    urgency_agreed_count: int = 0
+
+
+class QueueResponse(BaseModel):
+    generated_at: str
+    since: str
+    items: List[QueueItem] = Field(default_factory=list)
+    counts: Dict[str, int] = Field(default_factory=dict)
+    review_stats: ReviewStats = Field(default_factory=ReviewStats)

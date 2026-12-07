@@ -1,7 +1,18 @@
 import {
   AnalysisResponse,
+  AssistantRequest,
+  AssistantResponse,
+  CopilotRequest,
+  CopilotResponse,
+  DentistReviewRequest,
+  DentistReviewResponse,
+  EscalationHandoffRequest,
+  EscalationHandoffResponse,
   HealthResponse,
+  LLMStatusResponse,
   ModelsInfoResponse,
+  QueueResponse,
+  WorkerTriageSummary,
 } from '../types/api';
 
 function isLocalHost(value: string): boolean {
@@ -150,5 +161,78 @@ export const apiClient = {
 
   getReportDownloadUrl(analysisId: string): string {
     return apiUrl(`/api/analysis/${encodeURIComponent(analysisId)}/report`);
+  },
+
+  async getLlmStatus(): Promise<LLMStatusResponse> {
+    const res = await fetchApi(apiUrl('/api/llm/status'));
+    return handleResponse<LLMStatusResponse>(res);
+  },
+
+  async getWorkerTriage(
+    analysisId: string,
+    language: string = 'English',
+    refresh: boolean = false
+  ): Promise<WorkerTriageSummary> {
+    const params = new URLSearchParams({ language });
+    if (refresh) params.set('refresh', 'true');
+    const res = await fetchApi(
+      apiUrl(`/api/analysis/${encodeURIComponent(analysisId)}/triage?${params.toString()}`)
+    );
+    return handleResponse<WorkerTriageSummary>(res);
+  },
+
+  async askCopilot(analysisId: string, payload: CopilotRequest): Promise<CopilotResponse> {
+    const res = await fetchApi(apiUrl(`/api/analysis/${encodeURIComponent(analysisId)}/copilot`), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return handleResponse<CopilotResponse>(res);
+  },
+
+  async askAssistant(payload: AssistantRequest): Promise<AssistantResponse> {
+    const res = await fetchApi(apiUrl('/api/assistant'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return handleResponse<AssistantResponse>(res);
+  },
+
+  async createHandoff(
+    analysisId: string,
+    payload: EscalationHandoffRequest
+  ): Promise<EscalationHandoffResponse> {
+    const res = await fetchApi(apiUrl(`/api/analysis/${encodeURIComponent(analysisId)}/handoff`), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return handleResponse<EscalationHandoffResponse>(res);
+  },
+
+  async getReview(analysisId: string): Promise<DentistReviewResponse | null> {
+    const res = await fetchApi(apiUrl(`/api/analysis/${encodeURIComponent(analysisId)}/review`));
+    return handleResponse<DentistReviewResponse | null>(res);
+  },
+
+  async saveReview(
+    analysisId: string,
+    payload: DentistReviewRequest
+  ): Promise<DentistReviewResponse> {
+    const res = await fetchApi(apiUrl(`/api/analysis/${encodeURIComponent(analysisId)}/review`), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return handleResponse<DentistReviewResponse>(res);
+  },
+
+  async getQueue(sinceIso?: string): Promise<QueueResponse> {
+    const params = new URLSearchParams();
+    if (sinceIso) params.set('since', sinceIso);
+    const query = params.toString();
+    const res = await fetchApi(apiUrl(`/api/queue${query ? `?${query}` : ''}`));
+    return handleResponse<QueueResponse>(res);
   },
 };

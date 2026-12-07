@@ -17,19 +17,20 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { apiClient, ApiError } from '../api/client';
-import { AnalysisResponse } from '../types/api';
+import { AnalysisResponse, DentistReviewResponse } from '../types/api';
 import { ImageViewer } from '../components/analysis/ImageViewer';
 import { ToothDetectionList } from '../components/analysis/ToothDetectionList';
 import { DiseaseFindings } from '../components/analysis/DiseaseFindings';
 import { FollowUpGuidance } from '../components/analysis/FollowUpGuidance';
 import { ClinicalSummary } from '../components/analysis/ClinicalSummary';
 import { AlignmentPanel } from '../components/analysis/AlignmentPanel';
+import { WorkerCopilotPanel } from '../components/analysis/WorkerCopilotPanel';
 import { LoadingState } from '../components/common/LoadingState';
 import { ErrorState } from '../components/common/ErrorState';
 import { Disclaimer } from '../components/common/Disclaimer';
 import {
   FileDown, ArrowLeft, Calendar, Hash,
-  AlertTriangle, RotateCcw, CheckCircle2,
+  AlertTriangle, RotateCcw, CheckCircle2, Stethoscope,
 } from 'lucide-react';
 
 export const ResultsPage: React.FC = () => {
@@ -41,6 +42,12 @@ export const ResultsPage: React.FC = () => {
   /* Synchronized selections between viewer, odontogram, and accordion */
   const [selectedToothFdi, setSelectedToothFdi] = useState<string | null>(null);
   const [selectedDiseaseId, setSelectedDiseaseId] = useState<string | null>(null);
+  const [review, setReview] = useState<DentistReviewResponse | null>(null);
+
+  useEffect(() => {
+    if (!analysisId) return;
+    apiClient.getReview(analysisId).then(setReview).catch(() => setReview(null));
+  }, [analysisId]);
 
   useEffect(() => {
     if (!analysisId) return;
@@ -114,6 +121,16 @@ export const ResultsPage: React.FC = () => {
                 <CheckCircle2 className="w-3 h-3" />
                 Completed
               </span>
+              {review ? (
+                <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs px-2.5 py-0.5 rounded-full font-semibold">
+                  <Stethoscope className="w-3 h-3" />
+                  Dentist reviewed: {review.confirmed_count} of {review.finding_reviews.length} findings confirmed
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 bg-slate-50 text-slate-600 border border-slate-200 text-xs px-2.5 py-0.5 rounded-full font-semibold">
+                  Awaiting dentist review
+                </span>
+              )}
             </div>
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
               <span className="flex items-center gap-1.5 font-mono">
@@ -129,6 +146,13 @@ export const ResultsPage: React.FC = () => {
 
           {/* Right: actions */}
           <div className="flex items-center gap-3">
+            <Link
+              to={`/review/${encodeURIComponent(analysis.analysis_id)}`}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"
+            >
+              <Stethoscope className="w-3.5 h-3.5 text-teal-700" />
+              Dentist Review
+            </Link>
             <a
               href={reportUrl}
               target="_blank"
@@ -163,6 +187,16 @@ export const ResultsPage: React.FC = () => {
           </ul>
         </div>
       )}
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          2.5. AI SCREENING COPILOT (C1 Frontline Worker Workflow)
+      ════════════════════════════════════════════════════════════════════ */}
+      <WorkerCopilotPanel
+        analysis={analysis}
+        selectedToothFdi={selectedToothFdi}
+        onSelectTooth={setSelectedToothFdi}
+        reportUrl={reportUrl}
+      />
 
       {/* ═══════════════════════════════════════════════════════════════════
           3. CLINICAL SUMMARY — 3-column cards

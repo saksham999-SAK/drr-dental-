@@ -33,24 +33,31 @@ export const HowItWorksPage: React.FC = () => {
       title: 'Dental Disease & Pathology Detection (YOLO11m)',
       status: 'Implemented',
       desc: 'Our trained checkpoint (disesase.pt / disease.pt) runs concurrently. It scans the radiograph for 4 primary dental pathologies: Superficial Caries, Deep Caries approaching the pulp chamber, Periapical Lesions at root apices, and Impacted tooth positions.',
-      details: ['4 pathological classes detected with confidence scores', 'Localized bounding boxes rendered with high-contrast colors', 'Sub-300ms execution on local CPU'],
+      details: ['4 pathological classes detected with confidence scores', 'Localized bounding boxes rendered with high-contrast colors', 'Both models run in parallel on a standard CPU server'],
     },
     {
       num: '04',
       title: 'Spatial Overlap & Anatomical Association Engine',
       status: 'Implemented',
-      desc: 'DentalAI matches detected disease lesions with the closest corresponding tooth boundary using a configurable intersection-over-lesion-area algorithm. Periapical lesions incorporate a 15% root apex tolerance window.',
+      desc: 'Doctor Dental matches detected disease lesions with the closest corresponding tooth boundary using a configurable intersection-over-lesion-area algorithm. Periapical lesions incorporate a 15% root apex tolerance window.',
       details: ['Intersection over lesion area (threshold: 20%)', 'Maps caries directly to specific FDI tooth numbers', 'Preserves unmapped lesions as independent image-level findings'],
     },
     {
       num: '05',
       title: 'Chairside Restoration Decision Support Prompts',
       status: 'Implemented (Rule-Based)',
-      desc: 'Rather than fabricating black-box surgical plans, DentalAI translates verified model findings into transparent, rule-based clinical evaluation questions for the treating dentist.',
+      desc: 'Rather than fabricating black-box surgical plans, Doctor Dental translates verified model findings into transparent, rule-based clinical evaluation questions for the treating dentist.',
       details: ['Non-prescriptive educational decision support', 'Prompts for pulp vitality, proximal tactile probing, and marginal seal', 'Explicit disclaimer separating software suggestions from doctor diagnosis'],
     },
     {
       num: '06',
+      title: 'Health-Worker Screening Copilot (Grounded LLM)',
+      status: 'Implemented',
+      desc: 'Urgency (urgent / prompt / routine) is computed by deterministic clinical rules from the detections. An LLM (Gemini by default) then explains only those findings in plain language for the health worker or patient, in six languages, answers follow-up questions, and drafts an SBAR referral note for the dentist. Only structured findings are sent to the LLM, never the X-ray image.',
+      details: ['Cannot invent teeth or findings, and never prescribes drugs or doses', 'Red-flag symptoms (swelling, fever, pus, severe pain) auto-escalate urgency', 'Falls back to rule-based triage if no LLM key is configured'],
+    },
+    {
+      num: '07',
       title: 'Automated Diagnostic PDF Report Generation',
       status: 'Implemented',
       desc: 'A clinical diagnostic report is compiled in real time using ReportLab, including the original and annotated radiographs, tooth-wise tables, detected pathologies, and a dedicated doctor signature and notes block.',
@@ -68,10 +75,10 @@ export const HowItWorksPage: React.FC = () => {
           <span>Technical Architecture</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          How DentalAI Works
+          How Doctor Dental Works
         </h1>
         <p className="text-base text-slate-600 max-w-2xl mx-auto">
-          A step-by-step breakdown of our local-first multi-model inference pipeline, spatial association engine, and clinical decision support.
+          A step-by-step breakdown of the vision pipeline that reads the X-ray and the grounded copilot that turns it into triage a health worker can act on.
         </p>
       </div>
 
@@ -128,7 +135,8 @@ export const HowItWorksPage: React.FC = () => {
               <li>Spatial bounding box intersection & tooth mapping</li>
               <li>Interactive multi-layer dental image viewer with SVG</li>
               <li>ReportLab automated clinical PDF generation</li>
-              <li>100% local inference on consumer hardware</li>
+              <li>Grounded multilingual triage copilot with SBAR dentist referral</li>
+              <li>Rule-based fallback when no LLM is available</li>
             </ul>
           </div>
 

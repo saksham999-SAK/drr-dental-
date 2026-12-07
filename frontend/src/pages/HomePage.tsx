@@ -2,19 +2,19 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  ShieldCheck,
   Cpu,
-  Layers,
-  FileText,
-  Search,
-  Eye,
   Sparkles,
   Activity,
-  Clock,
-  Video,
-  Zap,
-  HeartPulse,
   ScanLine,
+  Languages,
+  TrafficCone,
+  MessageSquareText,
+  Send,
+  Users,
+  HeartHandshake,
+  Stethoscope,
+  Building2,
+  ListChecks,
 } from 'lucide-react';
 import { Disclaimer } from '../components/common/Disclaimer';
 
@@ -45,9 +45,9 @@ const CollageCard: React.FC<CollageCardProps> = ({ src, alt, size }) => {
 
 /* ─── Marquee strip ───────────────────────────────────────────────────────── */
 const MARQUEE_ITEMS = [
-  'AI DIAGNOSIS', 'TOOTH ENUMERATION', 'DISEASE DETECTION',
-  'ALIGNMENT SCREENING', 'CARIES ANALYSIS', 'CLINICAL REPORTS',
-  'PERIAPICAL LESIONS', 'RESTORATION PLANNING',
+  'URGENCY TRIAGE', 'PLAIN-LANGUAGE FINDINGS', '6 LANGUAGES',
+  'READ ALOUD', 'RED-FLAG CHECKLIST', 'SBAR DENTIST REFERRAL',
+  'FDI TOOTH MAPPING', 'CAVITIES & ROOT LESIONS',
 ];
 
 /* ─── Stats counter pill ─────────────────────────────────────────────────── */
@@ -106,22 +106,22 @@ export const HomePage: React.FC = () => {
 
           {/* Floating corner badges */}
           <div className="absolute top-8 right-4 sm:right-12 bg-white/90 backdrop-blur-md text-indigo-700 text-[11px] sm:text-xs font-bold px-4 py-2 rounded-full shadow-xl border border-white/60 rotate-[5deg] hidden sm:flex items-center gap-1.5">
-            <Zap className="w-3.5 h-3.5 text-amber-500" />
-            Advanced AI Treatments
+            <Languages className="w-3.5 h-3.5 text-amber-500" />
+            Speaks the patient's language
           </div>
           <div className="absolute top-44 left-2 sm:left-10 bg-white/90 backdrop-blur-md text-indigo-700 text-[11px] sm:text-xs font-bold px-4 py-2 rounded-full shadow-xl border border-white/60 -rotate-[4deg] hidden sm:flex items-center gap-1.5">
-            🦷 Professional Services
+            🚦 Urgent cases flagged in seconds
           </div>
 
           {/* Top pill badge */}
           <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded-full shadow-lg mb-8">
             <Sparkles className="w-4 h-4 text-yellow-300" />
-            AI-Powered Dental Diagnostics
+            Track C1 · The $15-an-hour expert
           </div>
 
           {/* ── Main headline ── */}
           <h1 className="text-[2.75rem] sm:text-6xl lg:text-[5.2rem] font-black text-white leading-[1.06] tracking-tight drop-shadow-lg mb-2">
-            We Take Care of
+            Read Dental X-rays
           </h1>
           <h1 className="text-[2.75rem] sm:text-6xl lg:text-[5.2rem] font-black leading-[1.06] tracking-tight flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-5 mb-6">
             {/* Tooth icon chip */}
@@ -139,7 +139,7 @@ export const HomePage: React.FC = () => {
                 />
               </svg>
             </span>
-            <span className="text-white drop-shadow-lg">Your</span>
+            <span className="text-white drop-shadow-lg">Like a</span>
             <span
               className="drop-shadow-lg"
               style={{
@@ -149,14 +149,15 @@ export const HomePage: React.FC = () => {
                 backgroundClip: 'text',
               }}
             >
-              Smile
+              Specialist
             </span>
           </h1>
 
           {/* Subtitle */}
           <p className="text-indigo-100/90 text-base sm:text-lg lg:text-xl max-w-2xl leading-relaxed font-light mb-10">
-            AI-assisted panoramic X-ray analysis powered by dual YOLO11m deep learning models —
-            instant tooth enumeration, disease detection, and restoration planning in seconds.
+            Reading a panoramic X-ray normally takes a dentist. Doctor Dental lets a community
+            health worker spot deep cavities and root infections, explain them in the patient's
+            own language, and send urgent cases to a dentist with a ready-made referral note.
           </p>
 
           {/* ══ BIG CTA BUTTON ══ */}
@@ -166,7 +167,7 @@ export const HomePage: React.FC = () => {
           >
             {/* Glow ring behind button */}
             <span className="absolute inset-0 rounded-full bg-white/30 blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500" />
-            <span className="relative">Analyse a Radiograph</span>
+            <span className="relative">Screen an X-ray</span>
             <span className="relative w-11 h-11 rounded-full bg-indigo-600 flex items-center justify-center group-hover:bg-indigo-700 transition-colors shadow-md">
               <ArrowRight className="w-5 h-5 text-white group-hover:translate-x-0.5 transition-transform" />
             </span>
@@ -224,7 +225,7 @@ export const HomePage: React.FC = () => {
                 <div className="w-3 h-3 rounded-full bg-red-400" />
                 <div className="w-3 h-3 rounded-full bg-amber-400" />
                 <div className="w-3 h-3 rounded-full bg-emerald-400" />
-                <span className="ml-3 text-xs font-mono text-slate-400">DentalAI Clinical Viewer</span>
+                <span className="ml-3 text-xs font-mono text-slate-400">Doctor Dental Screening Viewer</span>
               </div>
               <span className="bg-teal-950 text-teal-400 border border-teal-800 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold">
                 Dual-Model Active
@@ -241,8 +242,8 @@ export const HomePage: React.FC = () => {
                 <Activity className="w-5 h-5 text-white" />
               </div>
               <div>
-                <p className="text-sm font-extrabold text-slate-900">32 Teeth Tracked</p>
-                <p className="text-[11px] text-slate-500">4 Pathologies · 2 Models</p>
+                <p className="text-sm font-extrabold text-slate-900">Triage in Seconds</p>
+                <p className="text-[11px] text-slate-500">32 teeth · 4 conditions · 6 languages</p>
               </div>
             </div>
           </div>
@@ -253,26 +254,26 @@ export const HomePage: React.FC = () => {
           <div>
             <p className="text-indigo-600 font-bold text-sm flex items-center gap-2 mb-3">
               <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block" />
-              Smart Dental AI
+              The $15-an-hour expert
             </p>
             <h2 className="text-3xl sm:text-[2.6rem] font-black text-slate-900 leading-[1.15]">
-              Expert Care for Every Tooth,{' '}
-              <span className="text-indigo-600">Restore Your Confidence</span>
+              Specialist Knowledge,{' '}
+              <span className="text-indigo-600">in the Health Worker's Hands</span>
             </h2>
             <p className="mt-4 text-slate-500 text-sm sm:text-base leading-relaxed max-w-lg">
-              From tooth enumeration to disease detection and restoration planning — our AI
-              models analyse panoramic radiographs in under 300 ms and produce clinician-ready
-              decision support.
+              In many clinics there is no dentist on site, so X-rays wait to be read and urgent
+              infections get missed. Our vision models read the radiograph; a grounded AI copilot
+              turns the result into plain, practical next steps a non-specialist can act on safely.
             </p>
           </div>
 
           {/* 2×2 feature grid */}
           <div className="grid grid-cols-2 gap-4">
             {[
-              { icon: HeartPulse, title: 'Best Medical Service',  desc: 'Our AI delivers trusted, compassionate dental diagnostics.' },
-              { icon: Cpu,        title: 'Expert AI Analysis',    desc: 'Dual YOLO11m models trained on dental clinical datasets.' },
-              { icon: Clock,      title: 'Instant Results',       desc: 'Full analysis with interactive viewer in under 300 ms.' },
-              { icon: Video,      title: 'Clinical PDF Report',   desc: 'Downloadable report with structured restoration guidance.' },
+              { icon: TrafficCone,       title: 'Urgency at a Glance',     desc: 'A red / amber / green verdict set by clinical rules, not guessed by the AI.' },
+              { icon: MessageSquareText, title: 'Plain-Language Findings', desc: '"Lower right back chewing tooth (#46)" instead of dental jargon.' },
+              { icon: Languages,         title: "The Patient's Language",  desc: 'English, Hindi, Bengali, Spanish, Arabic and French, with read-aloud.' },
+              { icon: Send,              title: 'One-Tap Referral',        desc: 'A structured SBAR note for the dentist: copy it or download as PDF.' },
             ].map((f, i) => (
               <div
                 key={i}
@@ -291,7 +292,7 @@ export const HomePage: React.FC = () => {
             to="/analyze"
             className="inline-flex items-center gap-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base px-8 py-4 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 active:scale-[0.97]"
           >
-            Start Analysis
+            Start Screening
             <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
               <ArrowRight className="w-4 h-4" />
             </span>
@@ -300,27 +301,27 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          POPULAR SERVICES
+          WHO IT HELPS
       ════════════════════════════════════════════════════════════════════ */}
       <section className="bg-slate-50/70 border-y border-slate-100 py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="text-center space-y-3">
             <p className="text-indigo-600 text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block" />
-              Popular Categories
+              Who It Helps
             </p>
-            <h2 className="text-3xl sm:text-[2.5rem] font-black text-slate-900">Advanced Dental Services</h2>
+            <h2 className="text-3xl sm:text-[2.5rem] font-black text-slate-900">One Scan, the Whole Referral Chain</h2>
             <p className="text-slate-500 text-sm sm:text-base max-w-lg mx-auto">
-              Comprehensive dental treatments tailored to your needs, delivered with expertise and care.
+              Each person gets the part they need, in words they understand.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Layers,   title: 'Tooth Enumeration',  desc: 'Automatic FDI numbering of all detected teeth in the panoramic radiograph.',            badge: '32 Classes',     color: 'from-indigo-500 to-violet-600' },
-              { icon: Search,   title: 'Disease Screening',  desc: 'AI-driven detection of caries, periapical lesions and impacted teeth.',                  badge: '4 Pathologies',  color: 'from-pink-500 to-rose-600' },
-              { icon: Eye,      title: 'Interactive Viewer',  desc: 'Zoomable multi-layer SVG overlay with synchronized tooth selection.',                    badge: 'Real-time',      color: 'from-amber-500 to-orange-500' },
-              { icon: FileText, title: 'Clinical Reports',   desc: 'Downloadable PDF with restoration guidance and alignment screening.',                    badge: 'Instant PDF',    color: 'from-teal-500 to-emerald-600' },
+              { icon: Users,          title: 'Health Worker', desc: 'Gets the urgency verdict, a red-flag symptom checklist and the exact questions to ask.', badge: 'Worker view',  color: 'from-indigo-500 to-violet-600' },
+              { icon: HeartHandshake, title: 'Patient',       desc: 'Hears what was found in plain words, in their own language, read aloud.',                badge: 'Patient view', color: 'from-pink-500 to-rose-600' },
+              { icon: Stethoscope,    title: 'Dentist',       desc: 'Receives an SBAR referral note with the flagged teeth and reported symptoms.',           badge: 'SBAR handoff', color: 'from-amber-500 to-orange-500' },
+              { icon: Building2,      title: 'Clinic',        desc: 'Screens more patients without a specialist on site and sends urgent cases first.',       badge: 'Urgent first', color: 'from-teal-500 to-emerald-600' },
             ].map((s, i) => (
               <div
                 key={i}
@@ -353,19 +354,19 @@ export const HomePage: React.FC = () => {
             How It Works
           </p>
           <h2 className="text-3xl sm:text-[2.5rem] font-black text-slate-900">
-            The 4-Step Analysis Workflow
+            From X-ray to Referral in 4 Steps
           </h2>
           <p className="text-slate-500 text-sm sm:text-base max-w-lg mx-auto">
-            From radiograph upload to clinical PDF — DentalAI handles it all in seconds.
+            The health worker does the steps. Doctor Dental supplies the specialist part.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { step: '01', title: 'Upload Radiograph',    desc: 'Upload any panoramic OPG or bitewing X-ray in JPG or PNG format.',                   icon: ScanLine },
-            { step: '02', title: 'Dual-Model Inference', desc: 'Parallel YOLO11m models execute enumeration and disease detection in < 300 ms.', icon: Cpu },
-            { step: '03', title: 'Spatial Association',  desc: 'IoA matching automatically links detected lesions to specific FDI tooth numbers.',   icon: Layers },
-            { step: '04', title: 'Clinical PDF Report',  desc: 'Review structured restoration guidance and download the clinical report.',            icon: ShieldCheck },
+            { step: '01', title: 'Upload the X-ray',      desc: 'Upload a panoramic (OPG) X-ray as JPG or PNG, or load the sample scan in one click.',                        icon: ScanLine },
+            { step: '02', title: 'AI Reads It',           desc: 'Two YOLO11m models number each tooth and flag cavities, deep cavities, root-tip lesions and impacted teeth.', icon: Cpu },
+            { step: '03', title: 'Copilot Explains',      desc: "Urgency light, plain-language summary and a red-flag checklist, in the patient's language.",                 icon: ListChecks },
+            { step: '04', title: 'Escalate to a Dentist', desc: 'Urgent? One tap writes an SBAR referral note to copy or download as PDF.',                                    icon: Send },
           ].map((w, i) => (
             <div
               key={i}
@@ -407,19 +408,19 @@ export const HomePage: React.FC = () => {
           />
           <div className="relative space-y-6">
             <p className="text-indigo-200 text-xs font-bold uppercase tracking-[0.2em]">
-              🦷 Ready to Try?
+              🦷 See It in Action
             </p>
             <h2 className="text-3xl sm:text-5xl font-black text-white leading-tight">
-              Upload Your First Radiograph.<br />Get Instant AI Insights.
+              Upload an X-ray.<br />Get a Triage Verdict in Seconds.
             </h2>
             <p className="text-indigo-200/80 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
-              No login required. Fully local processing. Clinical PDF included.
+              No login required. Sample scan included. A screening aid: the dentist makes the diagnosis.
             </p>
             <Link
               to="/analyze"
               className="inline-flex items-center gap-4 bg-white text-indigo-700 font-extrabold text-lg px-10 py-5 rounded-full shadow-2xl hover:shadow-[0_20px_60px_rgba(255,255,255,0.3)] transition-all duration-300 hover:-translate-y-1 active:scale-[0.97]"
             >
-              Analyse a Radiograph
+              Screen an X-ray
               <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
